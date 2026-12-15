@@ -16,7 +16,7 @@
     </header>
 
     <main>
-        <!-- Секция с видео -->
+        <!-- Відеоматеріали -->
         <section>
             <h2>୨୧ Відеоматеріали (Кліпи) ୨୧</h2>
 
@@ -26,7 +26,9 @@
                     <span class="tag">02:51 • MP4</span>
                 </div>
                 <p class="desc">Оригінальна хореографія з яскравим колажним фоном, чихуахуа в окулярах та фірмовими рухами під енергійний J-Pop біт.</p>
-                <video id="danceVideo" width="100%" controls preload="auto" playsinline>
+                <video id="danceVideo" width="100%" controls preload="metadata" playsinline>
+                    <source src="https://media.githubusercontent.com/media/missbite-kusyao/jdjdjdjdjjd/main/media/chiwawa-dance.mp4" type="video/mp4">
+                    <source src="https://raw.githubusercontent.com/missbite-kusyao/jdjdjdjdjjd/main/media/chiwawa-dance.mp4" type="video/mp4">
                     <source src="media/chiwawa-dance.mp4" type="video/mp4">
                     Ваш браузер не підтримує відтворення відео.
                 </video>
@@ -39,7 +41,9 @@
                     <span class="tag">MP4</span>
                 </div>
                 <p class="desc">Анімована версія кліпу з милими котиками, собачками та фірмовою шаленою графікою без інтерфейсу гри.</p>
-                <video id="noDanceVideo" width="100%" controls preload="auto" playsinline>
+                <video id="noDanceVideo" width="100%" controls preload="metadata" playsinline>
+                    <source src="https://media.githubusercontent.com/media/missbite-kusyao/jdjdjdjdjjd/main/media/Chiwawa.mp4" type="video/mp4">
+                    <source src="https://raw.githubusercontent.com/missbite-kusyao/jdjdjdjdjjd/main/media/Chiwawa.mp4" type="video/mp4">
                     <source src="media/Chiwawa.mp4" type="video/mp4">
                     Ваш браузер не підтримує відтворення відео.
                 </video>
@@ -47,16 +51,17 @@
             </article>
         </section>
 
-        <!-- Секция с аудио -->
+        <!-- Аудіоматеріал -->
         <section>
             <h2>🎧 Аудіоматеріал (Саундтрек) 🎧</h2>
-            <article class="card audio-card">
+            <article class="card">
                 <div class="card-header">
                     <h3>♪ Повний трек — Chiwawa (Audio)</h3>
                     <span class="tag">MP3</span>
                 </div>
                 <p class="desc">Музична доріжка для прослуховування у фоновому режимі.</p>
-                <audio id="chiwawaAudio" controls preload="auto">
+                <audio id="chiwawaAudio" controls preload="metadata">
+                    <source src="https://raw.githubusercontent.com/missbite-kusyao/jdjdjdjdjjd/main/media/chiwawa-audio.mp3" type="audio/mpeg">
                     <source src="media/chiwawa-audio.mp3" type="audio/mpeg">
                     Ваш браузер не підтримує відтворення аудіо.
                 </audio>
@@ -64,7 +69,7 @@
             </article>
         </section>
 
-        <!-- Таблица форматов -->
+        <!-- Формати мультимедіа -->
         <section>
             <h2>💿 Формати мультимедіа 💿</h2>
             <article class="card">
@@ -80,17 +85,17 @@
                         <tr>
                             <td><strong>MP4</strong></td>
                             <td>Відео</td>
-                            <td>Висока якість при невеликому розмірі, підтримується всіма браузерами.</td>
+                            <td>Широка підтримка браузерами, компактний розмір і хороша якість.</td>
                         </tr>
                         <tr>
                             <td><strong>MP3</strong></td>
                             <td>Аудіо</td>
-                            <td>Популярний формат стиснення звуку для музики та саундтреків.</td>
+                            <td>Популярний формат стиснення звуку для музики та аудіозаписів.</td>
                         </tr>
                         <tr>
                             <td><strong>WebM / OGG</strong></td>
                             <td>Відео / Аудіо</td>
-                            <td>Відкриті вебформати, які часто додають як запасне джерело.</td>
+                            <td>Відкриті формати, які часто додають як додаткові джерела у тег <source>.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -108,7 +113,7 @@
             if (!el || !status) return;
 
             el.addEventListener('error', () => {
-                status.textContent = `⚠️ Не вдалося завантажити ${label}. Перевір, чи файл коректно завантажений у папку media/ та підтримується браузером.`;
+                status.textContent = `⚠️ Не вдалося завантажити ${label}. Перевір, чи репозиторій публічний і чи файл коректно завантажений у папку media/.`;
                 status.style.display = 'block';
             });
 
@@ -117,9 +122,9 @@
             });
         }
 
-        bindMediaStatus(document.getElementById('danceVideo'), 'danceStatus', 'media/chiwawa-dance.mp4');
-        bindMediaStatus(document.getElementById('noDanceVideo'), 'noDanceStatus', 'media/Chiwawa.mp4');
-        bindMediaStatus(document.getElementById('chiwawaAudio'), 'audioStatus', 'media/chiwawa-audio.mp3');
+        bindMediaStatus(document.getElementById('danceVideo'), 'danceStatus', 'chiwawa-dance.mp4');
+        bindMediaStatus(document.getElementById('noDanceVideo'), 'noDanceStatus', 'Chiwawa.mp4');
+        bindMediaStatus(document.getElementById('chiwawaAudio'), 'audioStatus', 'chiwawa-audio.mp3');
     </script>
 
 </body>
