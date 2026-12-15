@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>♡ Chiwawa Media Room ♡</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Подключаем милые пиксельно-округлые шрифты -->
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -17,7 +16,7 @@
     </header>
 
     <main>
-        <!-- Секция с видео (как в задании) -->
+        <!-- Секция с видео -->
         <section>
             <h2>୨୧ Відеоматеріали (Кліпи) ୨୧</h2>
 
@@ -27,10 +26,11 @@
                     <span class="tag">02:51 • MP4</span>
                 </div>
                 <p class="desc">Оригінальна хореографія з яскравим колажним фоном, чихуахуа в окулярах та фірмовими рухами під енергійний J-Pop біт.</p>
-                <video width="100%" controls preload="metadata">
+                <video id="danceVideo" width="100%" controls preload="auto" playsinline>
                     <source src="media/chiwawa-dance.mp4" type="video/mp4">
                     Ваш браузер не підтримує відтворення відео.
                 </video>
+                <p class="media-status" id="danceStatus"></p>
             </article>
 
             <article class="card">
@@ -39,14 +39,15 @@
                     <span class="tag">MP4</span>
                 </div>
                 <p class="desc">Анімована версія кліпу з милими котиками, собачками та фірмовою шаленою графікою без інтерфейсу гри.</p>
-                <video width="100%" controls preload="metadata">
+                <video id="noDanceVideo" width="100%" controls preload="auto" playsinline>
                     <source src="media/Chiwawa.mp4" type="video/mp4">
                     Ваш браузер не підтримує відтворення відео.
                 </video>
+                <p class="media-status" id="noDanceStatus"></p>
             </article>
         </section>
 
-        <!-- Секция с аудио (обязательная по структуре практической работы) -->
+        <!-- Секция с аудио -->
         <section>
             <h2>🎧 Аудіоматеріал (Саундтрек) 🎧</h2>
             <article class="card audio-card">
@@ -55,14 +56,15 @@
                     <span class="tag">MP3</span>
                 </div>
                 <p class="desc">Музична доріжка для прослуховування у фоновому режимі.</p>
-                <audio controls preload="metadata">
+                <audio id="chiwawaAudio" controls preload="auto">
                     <source src="media/chiwawa-audio.mp3" type="audio/mpeg">
                     Ваш браузер не підтримує відтворення аудіо.
                 </audio>
+                <p class="media-status" id="audioStatus"></p>
             </article>
         </section>
 
-        <!-- Бонус на высокий уровень из практической работы: таблица форматов -->
+        <!-- Таблица форматов -->
         <section>
             <h2>💿 Формати мультимедіа 💿</h2>
             <article class="card">
@@ -99,6 +101,26 @@
     <footer>
         <p>♡ © 2026 Chiwawa Kawaii & Jirai Media Page • Практична робота №1 ♡</p>
     </footer>
+
+    <script>
+        function bindMediaStatus(el, statusId, label) {
+            const status = document.getElementById(statusId);
+            if (!el || !status) return;
+
+            el.addEventListener('error', () => {
+                status.textContent = `⚠️ Не вдалося завантажити ${label}. Перевір, чи файл коректно завантажений у папку media/ та підтримується браузером.`;
+                status.style.display = 'block';
+            });
+
+            el.addEventListener('loadedmetadata', () => {
+                status.style.display = 'none';
+            });
+        }
+
+        bindMediaStatus(document.getElementById('danceVideo'), 'danceStatus', 'media/chiwawa-dance.mp4');
+        bindMediaStatus(document.getElementById('noDanceVideo'), 'noDanceStatus', 'media/Chiwawa.mp4');
+        bindMediaStatus(document.getElementById('chiwawaAudio'), 'audioStatus', 'media/chiwawa-audio.mp3');
+    </script>
 
 </body>
 </html>
